@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { getAllPages } from "../lib/queries";
 
 const Header = () => {
   // Add ": string" to the return type
@@ -133,3 +134,104 @@ const Header = () => {
 };
 
 export default Header;
+// "use client";
+
+// import React, { useState } from "react";
+// import Link from "next/link";
+// import Image from "next/image";
+// import { usePathname } from "next/navigation";
+// import { WordPressPage } from "../lib/types"; // 1. Import the type
+
+// // 2. Define the Props interface
+// interface HeaderProps {
+//   pages: WordPressPage[];
+// }
+
+// const Header = ({ pages }: HeaderProps) => {
+//   // 3. Receive pages as prop
+//   const pathname = usePathname();
+//   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+
+//   const toggleMobileMenu = () => setIsMobileNavOpen(!isMobileNavOpen);
+//   const closeMenu = () => setIsMobileNavOpen(false);
+
+//   const isActive = (path: string): string => {
+//     const normalizedPathname = pathname.replace(/\/$/, "") || "/";
+//     const normalizedTarget = path.replace(/\/$/, "") || "/";
+//     return normalizedPathname === normalizedTarget ? "active" : "";
+//   };
+
+//   return (
+//     <header
+//       id="header"
+//       className={`header dark-background d-flex flex-column ${
+//         isMobileNavOpen ? "header-show" : ""
+//       }`}
+//     >
+//       <i
+//         className={`header-toggle d-xl-none bi ${
+//           isMobileNavOpen ? "bi-x" : "bi-list"
+//         }`}
+//         onClick={toggleMobileMenu}
+//       ></i>
+
+//       <div className="profile-img">
+//         <Image
+//           src="/img/my-profile-img.jpg"
+//           alt="Profile"
+//           width={120}
+//           height={120}
+//           className="img-fluid rounded-circle"
+//           priority
+//         />
+//       </div>
+
+//       <Link
+//         href="/"
+//         className="logo d-flex align-items-center justify-content-center"
+//       >
+//         <h6 className="sitename">Smgh Company</h6>
+//       </Link>
+
+//       <div className="social-links text-center">
+//         <Link href="#">
+//           <i className="bi bi-twitter-x"></i>
+//         </Link>
+//         <Link href="#">
+//           <i className="bi bi-facebook"></i>
+//         </Link>
+//         <Link href="#">
+//           <i className="bi bi-instagram"></i>
+//         </Link>
+//         <Link href="#">
+//           <i className="bi bi-linkedin"></i>
+//         </Link>
+//       </div>
+
+//       <nav id="navmenu" className="navmenu">
+//         <ul>
+//           {pages.map((page) => {
+//             const savedIcon = page.acf?.page_icon ?? "";
+//             const iconName = savedIcon.startsWith("bi-")
+//               ? savedIcon
+//               : `bi-${savedIcon}`;
+
+//             return (
+//               <li key={page.id} className={isActive(page.link)}>
+//                 <Link href={page.link} onClick={closeMenu}>
+//                   <i
+//                     className={`bi ${savedIcon ? iconName : "bi-circle"} navicon`}
+//                     aria-hidden="true"
+//                   />
+//                   {page.title.rendered}
+//                 </Link>
+//               </li>
+//             );
+//           })}
+//         </ul>
+//       </nav>
+//     </header>
+//   );
+// };
+
+// export default Header;

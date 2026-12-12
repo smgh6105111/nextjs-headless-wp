@@ -14,40 +14,65 @@ export default async function PostPage({ params }: Props) {
     notFound();
   }
 
-  // 1. Fetch the navigation data
+  // 1. Fetch the navigation data (Prev / Next posts)
   const { prev, next } = await getPostNavigation(post.date, post.id);
+
+  // 2. Prepare Metadata (Category & Formatted Date)
+  const category = post._embedded?.["wp:term"]?.[0]?.term?.name || "General";
+  const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   return (
     <article className="container my-5" style={{ maxWidth: "800px" }}>
-      <Link href="/blog" className="btn btn-link mb-4 btn-sm">
+      {/* Back Button */}
+      <Link
+        href="/blog"
+        className="text-decoration-none  small d-inline-block mb-4"
+      >
         &larr; Back to Blog
       </Link>
 
-      <header className="mb-4">
+      {/* Header Section */}
+      <header className="mb-5 text-center">
+        <div
+          className="text-uppercase text-primary fw-bold mb-2"
+          style={{ letterSpacing: "2px", fontSize: "0.85rem" }}
+        >
+          {category}
+        </div>
+
         <h1
-          className="display-4 fw-bold"
+          className="display-4 fw-bold mb-3"
           dangerouslySetInnerHTML={{ __html: post.title.rendered }}
         />
-        <p className="text-muted">
-          Published on: {new Date(post.date).toLocaleDateString()}
-        </p>
+
+        <div className="text-muted">
+          <span>Published on {formattedDate}</span>
+          <span className="mx-2">•</span>
+          <span>By Admin</span>
+        </div>
       </header>
 
+      {/* Featured Image (With pro rounded corners and shadow) */}
       {post._embedded?.["wp:featuredmedia"]?.[0]?.source_url && (
         <img
           src={post._embedded["wp:featuredmedia"][0].source_url}
           alt={post.title.rendered}
-          className="img-fluid rounded mb-5 w-100"
+          className="img-fluid rounded-4 shadow-lg mb-5 w-100"
           style={{ maxHeight: "450px", objectFit: "cover" }}
         />
       )}
 
+      {/* Main Content */}
       <div
-        className="post-content fs-5 lh-lg"
+        className="post-content fs-5 lh-lg text-secondary"
         dangerouslySetInnerHTML={{ __html: post.content.rendered }}
       />
 
-      {/* --- INTEGRATED NAVIGATION SECTION (Matches your style) --- */}
+      {/* --- INTEGRATED NAVIGATION SECTION (Prev / Next) --- */}
       <footer className="mt-5 pt-5 border-top">
         <div className="d-flex justify-content-between align-items-center">
           {/* Previous Post */}
@@ -61,14 +86,13 @@ export default async function PostPage({ params }: Props) {
                   className="small text-muted text-uppercase"
                   style={{ fontSize: "0.75rem" }}
                 >
-                  Previous
+                  &larr; Previous Post
                 </div>
                 <div
                   className="fw-bold text-truncate"
                   style={{ maxWidth: "250px" }}
-                >
-                  &larr; {prev.title.rendered}
-                </div>
+                  dangerouslySetInnerHTML={{ __html: prev.title.rendered }}
+                />
               </Link>
             ) : (
               <span className="text-muted small">No previous post</span>
@@ -86,14 +110,13 @@ export default async function PostPage({ params }: Props) {
                   className="small text-muted text-uppercase"
                   style={{ fontSize: "0.75rem" }}
                 >
-                  Next
+                  Next Post &rarr;
                 </div>
                 <div
                   className="fw-bold text-truncate"
                   style={{ maxWidth: "250px", marginLeft: "auto" }}
-                >
-                  {next.title.rendered} &rarr;
-                </div>
+                  dangerouslySetInnerHTML={{ __html: next.title.rendered }}
+                />
               </Link>
             ) : (
               <span className="text-muted small">No next post</span>

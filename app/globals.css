@@ -74,7 +74,9 @@ a:hover {
   text-decoration: none;
 }
 
-h1,
+h1 {
+  color: #fff;
+}
 h2,
 h3,
 h4,
@@ -573,7 +575,7 @@ section,
 
 .hero:before {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 70%);
+  background: color-mix(in srgb, var(--background-color), transparent 90%);
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -1312,9 +1314,6 @@ section,
 /*--------------------------------------------------------------
 # Starter Section Section
 --------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
-}
 
 .hero {
   position: relative;
@@ -1323,4 +1322,135 @@ section,
 
 .hero-bg-img {
   z-index: -1; /* This pushes the image behind your text */
+}
+
+/* The Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  /* A gradient that looks like a light reflection */
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.back-to-blog {
+  color: #6c757d;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.back-to-blog:hover {
+  color: #0d6efd;
+  text-decoration: underline;
+  transform: translateX(-4px);
+}
+
+/* Premium Stats Styling */
+.stats.section {
+  padding: 80px 0;
+  background: #f8f9fa; /* A very light, clean grey background */
+}
+
+.stats-item {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Very soft shadow */
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.stats-item:hover {
+  transform: translateY(-10px); /* Lifts the card up on hover */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /* Deepens shadow on hover */
+  border-color: #007bff; /* Optional: changes border color to your brand color */
+}
+
+.stats-item i {
+  color: #007bff; /* Your brand color for the icons */
+  transition: transform 0.3s ease;
+}
+
+.stats-item:hover i {
+  transform: scale(1.1); /* Icon grows slightly on hover */
+}
+
+.purecounter {
+  color: #222;
+  font-family: "Inter", sans-serif; /* Or your preferred font */
+}
+
+.stats-item p {
+  color: #6c757d; /* Muted grey for the subtitle */
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* .hero {
+  position: relative;
+  min-height: 100vh;
+}
+
+.hero-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #222;
+} */
+
+/* Full screen overlay */
+.hero-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #111; /* Dark professional background */
+}
+
+/* The Brand Text with Shimmer Effect */
+.loading-brand-text {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3); /* Base text is slightly faded */
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 2s linear infinite;
+}
+
+/* The animation that moves the light across the text */
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Smoothly fade the container in when loading ends */
+.transition-opacity {
+  transition: opacity 0.7s ease-in-out;
 }
